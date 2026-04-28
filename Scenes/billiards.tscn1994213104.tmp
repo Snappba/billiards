@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://bmlnihu40wjdy"]
+
+[ext_resource type="Texture2D" uid="uid://bbthq2fk5rncs" path="res://Panorama_Island_02-2048x1024.png" id="1_7droq"]
+[ext_resource type="Script" uid="uid://56o4b06kdlgr" path="res://Scenes/billiards.gd" id="1_17bfo"]
+[ext_resource type="PackedScene" uid="uid://cyh10og2o4c8w" path="res://Billiards Assets/Pool_Table.glb" id="1_rr6uw"]
+[ext_resource type="PackedScene" uid="uid://dtcqu080m7axg" path="res://Scenes/Balls/One_Ball.tscn" id="2_mdad4"]
+[ext_resource type="PackedScene" uid="uid://kiubcpcukktf" path="res://Scenes/Balls/Two_Ball.tscn" id="3_3qusq"]
+[ext_resource type="PackedScene" uid="uid://cdpa1sk3g3fa8" path="res://Scenes/Balls/Three_Ball.tscn" id="4_64al6"]
+[ext_resource type="PackedScene" uid="uid://jaj0iinm2xfk" path="res://Scenes/Balls/Four_Ball.tscn" id="5_daljn"]
+[ext_resource type="PackedScene" uid="uid://dcfewxjf4cfnr" path="res://Scenes/Balls/Five_Ball.tscn" id="6_77jwm"]
+[ext_resource type="PackedScene" uid="uid://ca8fvt770pic0" path="res://Scenes/Balls/Six_Ball.tscn" id="7_6xr5p"]
+[ext_resource type="PackedScene" uid="uid://iw8nlw32gol4" path="res://Scenes/Balls/Seven_Ball.tscn" id="8_htchr"]
+[ext_resource type="PackedScene" uid="uid://cxumfu18dhgdf" path="res://Scenes/Balls/Eight_Ball.tscn" id="9_debgc"]
+[ext_resource type="PackedScene" uid="uid://dsqwkhk843qvg" path="res://Scenes/Balls/Nine_Ball.tscn" id="10_kd2kv"]
+[ext_resource type="PackedScene" uid="uid://dm21xkvseunnb" path="res://Scenes/Balls/Ten_Ball.tscn" id="11_ghvcf"]
+[ext_resource type="PackedScene" uid="uid://ccd7km4c225m0" path="res://Scenes/Balls/Eleven_Ball.tscn" id="12_maltu"]
+[ext_resource type="PackedScene" uid="uid://djykns7bgkgu4" path="res://Scenes/Balls/Twelve_Ball.tscn" id="13_ox8vu"]
+[ext_resource type="PackedScene" uid="uid://c7djljf17kr5j" path="res://Scenes/Balls/Thirteen_Ball.tscn" id="14_2g5lg"]
+[ext_resource type="PackedScene" uid="uid://bwnwjjps81brp" path="res://Scenes/Balls/Fourteen_Ball.tscn" id="15_3e8g8"]
+[ext_resource type="PackedScene" uid="uid://e7sv0qv3lvqu" path="res://Scenes/Balls/Fifteen_Ball.tscn" id="16_nj8ak"]
+[ext_resource type="PackedScene" uid="uid://cvsdjjgvnfft8" path="res://Scenes/Balls/Cue_Ball.tscn" id="17_c4wik"]
+[ext_resource type="PackedScene" uid="uid://b267b2paku1n8" path="res://Scenes/Cue.tscn" id="18_sxvty"]
+[ext_resource type="Script" uid="uid://t4boj5pqo3lk" path="res://Scenes/FreeCamera.gd" id="21_mdad4"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_rr6uw"]
+panorama = ExtResource("1_7droq")
+
+[sub_resource type="Sky" id="Sky_rr6uw"]
+sky_material = SubResource("PanoramaSkyMaterial_rr6uw")
+
+[sub_resource type="Environment" id="Environment_7droq"]
+background_mode = 2
+background_color = Color(0, 0.16078432, 0, 1)
+sky = SubResource("Sky_rr6uw")
+ambient_light_source = 3
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mdad4"]
+friction = 0.5
+rough = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_17bfo"]
+size = Vector3(1.1214294, 0.21081543, 2.575943)
+
+[node name="Billiards" type="Node3D" unique_id=1853360611]
+script = ExtResource("1_17bfo")
+ball_1_scene = ExtResource("2_mdad4")
+ball_2_scene = ExtResource("3_3qusq")
+ball_3_scene = ExtResource("4_64al6")
+ball_4_scene = ExtResource("5_daljn")
+ball_5_scene = ExtResource("6_77jwm")
+ball_6_scene = ExtResource("7_6xr5p")
+ball_7_scene = ExtResource("8_htchr")
+ball_8_scene = ExtResource("9_debgc")
+ball_9_scene = ExtResource("10_kd2kv")
+ball_10_scene = ExtResource("11_ghvcf")
+ball_11_scene = ExtResource("12_maltu")
+ball_12_scene = ExtResource("13_ox8vu")
+ball_13_scene = ExtResource("14_2g5lg")
+ball_14_scene = ExtResource("15_3e8g8")
+ball_15_scene = ExtResource("16_nj8ak")
+cue_ball_scene = ExtResource("17_c4wik")
+cue_scene = ExtResource("18_sxvty")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1170925255]
+environment = SubResource("Environment_7droq")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1254763696]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.8079565, 0)
+light_energy = 1.58
+
+[node name="Camera3D" type="Camera3D" parent="WorldEnvironment/DirectionalLight3D" unique_id=1657187202]
+transform = Transform3D(-1, 8.742278e-08, -4.1937724e-15, -8.424365e-08, -0.9636351, 0.26722163, 2.3361252e-08, 0.26722163, 0.9636351, 0, 0.008525385, -1.6263318)
+
+[node name="Pool_Table" parent="." unique_id=1264908349 instance=ExtResource("1_rr6uw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.7264917)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Pool_Table" unique_id=23222960]
+physics_material_override = SubResource("PhysicsMaterial_mdad4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pool_Table/StaticBody3D" unique_id=765198470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003036499, -0.024108887, -0.05821991)
+shape = SubResource("BoxShape3D_17bfo")
+
+[node name="FreeCam" type="Camera3D" parent="." unique_id=2031973735]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.031013131, 0.13091326, 1.301723)
+script = ExtResource("21_mdad4")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=966556622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.3753988)

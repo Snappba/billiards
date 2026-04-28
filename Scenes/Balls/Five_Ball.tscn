@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dcfewxjf4cfnr"]
+
+[ext_resource type="PackedScene" uid="uid://bukne6jbjjhny" path="res://Billiards Assets/Five_ball.glb" id="1_kuhic"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2hxrn"]
+friction = 0.06
+bounce = 0.55
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3w8jy"]
+radius = 0.029
+
+[node name="RigidBody3D" type="RigidBody3D" unique_id=428149963]
+mass = 0.165
+physics_material_override = SubResource("PhysicsMaterial_2hxrn")
+
+[node name="Five_ball" parent="." unique_id=801068639 instance=ExtResource("1_kuhic")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=24667319]
+shape = SubResource("SphereShape3D_3w8jy")

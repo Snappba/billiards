@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c7djljf17kr5j"]
+
+[ext_resource type="PackedScene" uid="uid://dhdx7sxtonafa" path="res://Billiards Assets/Thirteen_ball.glb" id="1_tic56"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2hxrn"]
+friction = 0.06
+bounce = 0.55
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3w8jy"]
+radius = 0.029
+
+[node name="RigidBody3D" type="RigidBody3D" unique_id=428149963]
+mass = 0.165
+physics_material_override = SubResource("PhysicsMaterial_2hxrn")
+
+[node name="Thirteen_ball" parent="." unique_id=691342044 instance=ExtResource("1_tic56")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=24667319]
+shape = SubResource("SphereShape3D_3w8jy")

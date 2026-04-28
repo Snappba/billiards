@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b267b2paku1n8"]
+
+[ext_resource type="PackedScene" uid="uid://d4dwp8gyi7gj1" path="res://Billiards Assets/Pool_Stick.glb" id="1_xafpd"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_vd3q5"]
+friction = 0.4
+rough = true
+bounce = 0.1
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_grjxn"]
+radius = 0.011
+height = 1.4549024
+
+[node name="RigidBody3D" type="RigidBody3D" unique_id=1704030549]
+mass = 0.552
+physics_material_override = SubResource("PhysicsMaterial_vd3q5")
+gravity_scale = 0.0
+
+[node name="Pool_Stick" parent="." unique_id=476928707 instance=ExtResource("1_xafpd")]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0.017210126)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2127511682]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -3.8034176e-10, 0.008701205)
+shape = SubResource("CapsuleShape3D_grjxn")
